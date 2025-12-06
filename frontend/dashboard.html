@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - SkillGap AI</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">SkillGap AI</div>
+            <nav>
+                <a href="index.html" style="color: var(--text-gray); margin-right: 1rem; text-decoration: none;">New
+                    Analysis</a>
+            </nav>
+        </header>
+
+        <main id="app">
+            <div id="loading-state" style="text-align: center; margin-top: 5rem;">
+                <div class="loader"></div>
+                <h2>Loading Results...</h2>
+            </div>
+
+            <div id="results-content" class="hidden">
+                <!-- Score Section -->
+                <div class="card score-card">
+                    <h2>Suitability Score</h2>
+                    <div class="score-circle" id="score-val">0%</div>
+                    <p id="score-text">Based on skills match</p>
+                </div>
+
+                <!-- Radar Chart -->
+                <div class="card">
+                    <h2 style="text-align: center;">Skill Gap Visualization</h2>
+                    <div style="max-width: 600px; margin: 0 auto;">
+                        <canvas id="skillChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gaps Grid -->
+                <h2 style="margin-top: 3rem;">Skill Gaps</h2>
+                <div class="gap-grid" id="gap-container">
+                    <!-- Gaps here -->
+                </div>
+
+                <!-- Learning Path -->
+                <h2 style="margin-top: 3rem;">Your Personalized Learning Path</h2>
+                <div class="card">
+                    <div class="timeline" id="path-container">
+                        <!-- Steps here -->
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <h2 style="margin-top: 3rem;">Recommended Resources</h2>
+                <div class="rec-grid" id="rec-container">
+                    <!-- Recs here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/results.js"></script>
+</body>
+
+</html>

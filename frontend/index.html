@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skill-Gap Analyzer</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">SkillGap AI</div>
+            <nav>
+                <a href="index.html" style="color: white; margin-right: 1rem; text-decoration: none;">New Analysis</a>
+                <a href="#" style="color: var(--text-gray); text-decoration: none;">History</a>
+            </nav>
+        </header>
+
+        <main id="app">
+            <div class="card intro-card">
+                <h1>Unlock Your Career Potential</h1>
+                <p style="color: var(--text-gray); margin-bottom: 2rem;">Upload your resume and a target job description to get instant AI-powered gap analysis and a personalized learning path.</p>
+                
+                <div class="upload-section">
+                    <div>
+                        <h3>1. Upload Resume</h3>
+                        <div class="drop-zone" id="resume-drop">
+                            <p>Drag & drop resume (PDF, DOCX)</p>
+                            <input type="file" id="resume-input" hidden accept=".pdf,.docx,.txt">
+                            <p id="resume-name" style="margin-top: 1rem; color: var(--success); font-weight: bold;"></p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>2. Job Description</h3>
+                        <div class="drop-zone" id="job-drop">
+                            <p>Drag & drop job desc (PDF, TXT)</p>
+                            <input type="file" id="job-input" hidden accept=".pdf,.txt,.docx">
+                            <p id="job-name" style="margin-top: 1rem; color: var(--success); font-weight: bold;"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; text-align: center;">
+                    <button id="analyze-btn" class="btn" disabled>Analyze Gaps</button>
+                    <div id="loader" class="hidden">
+                        <div class="loader"></div>
+                        <p>AI is analyzing your profile...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
