@@ -34,7 +34,7 @@ def generate_with_groq(prompt):
     
     try:
         completion = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=Config.GROQ_MODEL,
             messages=[
                 {
                     "role": "user",

@@ -1,0 +1,3 @@
+Job Role: Senior Developer
+Requirements: Python, AWS, Docker, Kubernetes
+Nice to have: React

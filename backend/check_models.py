@@ -2,6 +2,7 @@ import os
 import sys
 from groq import Groq
 from dotenv import load_dotenv
+from config import Config
 
 print("Starting checks...")
 load_dotenv()
@@ -24,9 +25,9 @@ else:
         # for m in models.data:
         #    print(f"- {m.id}")
             
-        print("\nTest completion with llama-3.3-70b-versatile:")
+        print(f"Test completion with {Config.GROQ_MODEL}:")
         completion = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=Config.GROQ_MODEL,
             messages=[
                 {
                     "role": "user",
