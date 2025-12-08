@@ -3,7 +3,7 @@ from flask import Blueprint, request, jsonify, current_app
 from werkzeug.utils import secure_filename
 from models import db, Resume, JobDescription, Analysis, Recommendation, LearningPath
 from utils.parsing import extract_text_from_file
-from utils.gemini_ai import parse_resume_with_gemini, parse_job_with_gemini, analyze_gap_and_recommend
+from utils.groq_service import parse_resume_with_groq, parse_job_with_groq, analyze_gap_and_recommend
 import json
 
 api_bp = Blueprint('api', __name__)
@@ -32,8 +32,11 @@ def upload_resume():
         # Extract Text
         raw_text = extract_text_from_file(upload_path)
         
-        # Parse with Gemini
-        parsed_data = parse_resume_with_gemini(raw_text)
+        # Parse with Groq
+        try:
+            parsed_data = parse_resume_with_groq(raw_text)
+        except Exception as e:
+            return jsonify({'error': str(e)}), 500
         
         resume = Resume(
             filename=filename,
@@ -65,8 +68,11 @@ def upload_job():
         # Extract Text
         raw_text = extract_text_from_file(upload_path)
         
-        # Parse with Gemini
-        parsed_data = parse_job_with_gemini(raw_text)
+        # Parse with Groq
+        try:
+            parsed_data = parse_job_with_groq(raw_text)
+        except Exception as e:
+            return jsonify({'error': str(e)}), 500
         
         job = JobDescription(
             filename=filename,

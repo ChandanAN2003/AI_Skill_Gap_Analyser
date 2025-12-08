@@ -1,0 +1,4 @@
+Loading from CWD: C:\Users\Lenovo\AI_Skill_Gap_Analyser\backend
+Key found: No
+Checking explicit path: C:\Users\Lenovo\AI_Skill_Gap_Analyser\backend\.env
+File exists: True
